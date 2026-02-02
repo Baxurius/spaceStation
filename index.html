@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtuelna tura – Istraživačka svemirska stanica</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="hud">
+        <div class="row">
+          <button id="btnOrbit" class="primary">Orbit</button>
+          <button id="btnFPV">FPV</button>
+          <button id="btnPrev">◀</button>
+          <button id="btnNext">▶</button>
+          <button id="btnAuto">Auto</button>
+          <label class="toggle">
+            <input id="chkBloom" type="checkbox"/>
+            <span>Bloom</span>
+          </label>
+        </div>
+        <div class="hint">
+          Klik na modul: info. Miš + scroll: orbit. FPV: klik za zaključavanje miša, WASD za kretanje, ESC izlaz.
+        </div>
+      </div>
+
+      <div id="info" class="hidden">
+        <div class="title"></div>
+        <div class="body"></div>
+        <div class="meta"></div>
+        <button id="btnClose">Zatvori</button>
+      </div>
+
+      <div id="crosshair" class="hidden">+</div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
