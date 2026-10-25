@@ -1,18 +1,20 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="sr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Virtuelna tura – Istraživačka svemirska stanica</title>
+    <title>Virtuelna tura - Istrazivacka svemirska stanica</title>
   </head>
   <body>
     <div id="app">
       <div id="hud">
         <div class="row">
+          <button id="btnTourMode" class="primary">Tour Mode</button>
+          <button id="btnPilotMode">Pilot Mode</button>
           <button id="btnOrbit" class="primary">Orbit</button>
           <button id="btnFPV">FPV</button>
-          <button id="btnPrev">◀</button>
-          <button id="btnNext">▶</button>
+          <button id="btnPrev">Prev</button>
+          <button id="btnNext">Next</button>
           <button id="btnAuto">Auto</button>
           <label class="toggle">
             <input id="chkBloom" type="checkbox"/>
@@ -20,8 +22,39 @@
           </label>
         </div>
         <div class="hint">
-          Klik na modul: info. Miš + scroll: orbit. FPV: klik za zaključavanje miša, WASD za kretanje, ESC izlaz.
+          Klik na modul: info. Mis + scroll: orbit. FPV: klik za zakljucavanje misa, WASD za kretanje, ESC izlaz.
         </div>
+        <div id="pilotHint" class="hint hidden">
+          Pilot Mode: W/S napred-nazad, A/D rotacija, Q/E strafing, Space gore, Shift dole.
+          <button id="btnMissionToggle" class="mission-toggle hidden">Start Mission</button>
+        </div>
+      </div>
+
+      <div id="pilotHud" class="hidden">
+        <div class="hud-title">MODE: <span id="hudMode">PILOT</span></div>
+        <div class="hud-grid">
+          <span>SPEED</span><strong id="hudSpeed">0.0 u/s</strong>
+          <span>FUEL</span><strong id="hudFuel">100%</strong>
+          <span>NEAREST ASTEROID</span><strong id="hudNearestAsteroid">--</strong>
+          <span>COLLISION RISK</span><strong id="hudCollisionRisk">SAFE</strong>
+          <span class="mission-hud-row hidden">MISSION</span><strong id="hudMission" class="mission-hud-row hidden">--</strong>
+          <span>AUTOPILOT STATUS</span><strong id="hudAutopilot">OFF</strong>
+        </div>
+      </div>
+
+      <div id="alert" class="hidden"></div>
+
+      <div id="collisionWarning" class="hidden">
+        <div class="warning-title">WARNING: COLLISION RISK DETECTED</div>
+        <div class="warning-subtitle">CHANGE COURSE IMMEDIATELY</div>
+        <div id="warningDetails" class="warning-details">Nearest asteroid: --</div>
+      </div>
+
+      <div id="countdownOverlay" class="hidden"></div>
+      <div id="missionBanner" class="hidden"></div>
+      <div id="fuelWarning" class="hidden">
+        <div>LOW FUEL</div>
+        <span>Thrusters disabled - charging from solar panels</span>
       </div>
 
       <div id="info" class="hidden">
@@ -37,3 +70,5 @@
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+
+
