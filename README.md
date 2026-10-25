@@ -1,4 +1,4 @@
-# Virtuelna tura – Istraživačka svemirska stanica (Faza 2)
+# Virtuelna tura – Istraživačka svemirska stanica 
 
 Ovo je THREE.js projekat (Vite) koji implementira:
 - inicijalizaciju scene/kamere i responzivnost,
